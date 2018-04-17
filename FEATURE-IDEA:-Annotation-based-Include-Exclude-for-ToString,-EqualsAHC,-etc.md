@@ -76,3 +76,5 @@ Here `@Include` and `@Exclude` are your only options (there is no `@Only`), only
 # References
 
 TODO: Review pull request https://github.com/rzwitserloot/lombok/pull/1492
+
+More discussion: https://groups.google.com/forum/?hl=en#!topic/project-lombok/YC-eo2_XmsI
