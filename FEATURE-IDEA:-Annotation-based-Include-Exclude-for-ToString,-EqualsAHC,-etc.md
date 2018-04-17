@@ -72,3 +72,7 @@ Here `@Include` and `@Exclude` are your only options (there is no `@Only`), only
 - Sometimes, the order is important and then the replacement of fields by methods is not perfect as fields are usually grouped at the beginning of the class. If we had something like `@*.Replaced`, the order could be preserved.
 
 - Instead of a single `@SomeArgsConstructor`, there could be three annotations `@Custom*Constructor`, each working just like the original one, but allowing customization via `@*.Include` and `@*.Exclude`. This would cover all common cases like "all-but-one-args-constructor" and "required-args-plus-one-field-constructor".
+
+# References
+
+TODO: Review pull request https://github.com/rzwitserloot/lombok/pull/1492
