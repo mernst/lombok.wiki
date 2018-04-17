@@ -33,3 +33,4 @@ Now you get a much nicer toString: `Child[parentField=5, childField=10]`.
 - Rename `internalToString` to `appendFieldsTo`?
 - It's possible to reuse `super.toString` without `internalToString` albeit at the price of some copying and creating some garbage. The advantage would be it working even when `super.toString` isn't lombok-generated. It'd require some more logic to work well (basically, find the parentheses).
 - When this gets implemented, then *all* lombok-generated `toString` methods should use the helper method, so that they can be used in subclasses (an exception can be made for final classes).
+- Like equalsAndHashCode it would be good to propose the embedSuper tag property also as a lombok.config property so the behavior is activated for a whole project. 
