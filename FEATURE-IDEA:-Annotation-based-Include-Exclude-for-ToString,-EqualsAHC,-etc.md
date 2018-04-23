@@ -36,13 +36,13 @@ In depth:
 ## Custom toString rendering
 
 	@ToString public class Example {
-		@ToString.Exclude List<Student> students;
-		@ToString.Include private String renderStudents() {
+		List<Student> students;
+		@ToString.Include(name = "students") private String renderStudents() {
 			return students.stream().map(Student::getName).collect(Collectors.joining(", ");
 		}
 	}
 
-Note how this style eliminated 'stringly typing', but the common use case of replacing a field with a method-based renderer does require an exclude and an include.
+Note how this style eliminated 'stringly typing'. The render method replaces the field as they have the same name, and explicit includes win out over default includes.
 
 ## JPA unid-based equality
 
@@ -71,7 +71,7 @@ Here `@Include` and `@Exclude` are your only options (there is no `@Only`), only
 
 - Sometimes, the order is important and then the replacement of fields by methods is not perfect as fields are usually grouped at the beginning of the class. If we had something like `@*.Replaced`, the order could be preserved.
 
-- Instead of a single `@SomeArgsConstructor`, there could be three annotations `@Custom*Constructor`, each working just like the original one, but allowing customization via `@*.Include` and `@*.Exclude`. This would cover all common cases like "all-but-one-args-constructor" and "required-args-plus-one-field-constructor".
+- Instead of a single `@SomeArgsConstructor`, there could be three annotations `@Custom*Constructor`, each working just like the original one, but allowing customization via `@*.Include` and `@*.Exclude`. This would cover all common cases like "all-but-one-args-constructor" and "required-args-plus-one-field-constructor". This style also allows putting annotations on constructor parameters.
 
 # References
 
