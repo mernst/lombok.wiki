@@ -65,11 +65,11 @@ Here `@Include` and `@Exclude` are your only options (there is no `@Only`), only
 # More ideas
 
 - `@*.Only` is rather ugly as it repeats the per-class setting "do not include fields by default" on every field. The following alternatives come to mind:
- - `@ToString.Exclude` on the class
- - `@ToString(excludeByDefault=true)` on the class
- - `@ToString(of={})` on the class (only `of={}` is allowed together with the annotation based field configuration)
+  - `@ToString.Exclude` on the class
+  - `@ToString(excludeByDefault=true)` on the class
+  - `@ToString(of={})` on the class (only `of={}` is allowed together with the annotation based field configuration)
 
-- Sometimes, the order is important and then the replacement of fields by methods is not perfect as fields are usually grouped at the beginning of the class. If we had something like `@*.Replaced`, the order could be preserved.
+- Sometimes, the order is important and then the replacement of fields by methods is not perfect as fields are usually grouped at the beginning of the class. If we had something like `@*.Replaced`, the order could be preserved. Alternatively, whenever there's an explicitly included member winning out over default includes (like in the `renderStudents` example above), the winning member takes the position of the loser.
 
 - Instead of a single `@SomeArgsConstructor`, there could be three annotations `@Custom*Constructor`, each working just like the original one, but allowing customization via `@*.Include` and `@*.Exclude`. This would cover all common cases like "all-but-one-args-constructor" and "required-args-plus-one-field-constructor". This style also allows putting annotations on constructor parameters.
 
