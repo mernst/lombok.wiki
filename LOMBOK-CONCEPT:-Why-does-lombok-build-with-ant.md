@@ -2,7 +2,7 @@
 
 Lombok's build is extremely complicated. We build the same source files multiple times, targeted at different JVM releases, using a mix of ecj and javac. We even compile stubs that are only used for further compiles and explicitly should not be included in the final product. We do our own take on striping (sometimes called shading), and we outright run custom code during builds for amongst other things building the lombok website.
 
-Thus, please understand: Lombok's build process is itself a piece of software and thus the benefit of 'standardizing' to 'things people are familiar with' is just out the door. It's not happening – you are not going to understand lombok's build without opening the build files and reading the code in there.
+Thus, please understand: Lombok's build process is itself a piece of software and thus the benefit of 'standardizing' to 'things people are familiar with' does not apply.
 
 If we switch to maven, the entire build would simply be to call a custom written maven plugin that is as complicated (or worse) as our current ant build. Other than a giant waste of time, this gets you absolutely nothing.
 
@@ -10,13 +10,7 @@ if we switch to gradle it won't be quite as bad, as gradle is a lot nicer for cu
 
 ## I know! I'll rewrite the build infra to maven / gradle / sbt / kobalt / etc...
 
-Please don't. I'm pretty sure this is what's going on: You look at lombok's `build.xml` and you think: Wow! I don't understand any of this! It's sooo complicated!
-
-Which is true: it is complicated. Because it just is. Intrinsically so.
-
-Then you think: Oh, it must be ant. I bet if I replace this with maven or gradle it'll be so much simpler so why don't I make myself useful and contribute a pom.xml or build.gradle?
-
-But therein lies the error: Lombok's build is going to be complicated no matter what build system you use.
+Please don't.
 
 ## But ant is just bad
 
