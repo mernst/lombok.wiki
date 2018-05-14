@@ -20,9 +20,9 @@ But therein lies the error: Lombok's build is going to be complicated no matter 
 
 ## But ant is just bad
 
-Absolutisms don't work well in programming. Consider the context: There are _vanishingly_ few projects that have complicated builds. And lombok goes a step further: I wouldn't be surprised if lombok is the most complex build amongst all java projects on all of github.
+Absolutisms don't work well in programming. Consider the context: There are _vanishingly_ few projects that have a good reason for having a complicated build. And lombok goes a step further: I wouldn't be surprised if lombok is the most complex build amongst all open source java projects.
 
-Given all that, the build tool you use is a fancy launcher for custom code, at which point any particular benefits or inferiorities you'd like to extoll kind of go out the door.
+Given all that, the build tool you use is a fancy launcher for custom code, which makes the pros and cons of the build tool mostly irrelevant.
 
 ## I really do think the build could be better though
 
