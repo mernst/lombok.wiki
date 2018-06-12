@@ -16,7 +16,7 @@ And if you can't get that answer, certainly you'd want the answer:
 
 But without the context of the classpath, the imports of this source file, and all the other types and methods in the source file where this snippet occurs none of the above is possible. For example, if the code is written by someone not adhering to the java code conventions, this interpretation, while weird, is possible:
 
-`com` is a package, `foo` is a class in the `com` package, `Bar` is an inner static class of the `com.foo` class, `baz` is a static field in inner class `com.foo.Bar`, and quux is a static field in that. This interpretation implies various very common code standards were broken (mainly: lower-cased class name, accessing a static member via an expression instead of the type), but it's valid java.
+`com` is a package, `foo` is a class in the `com` package, `Bar` is an inner static class of the `com.foo` class, `baz` is a static field in inner class `com.foo.Bar`, and quux is a static method in that. This interpretation implies various very common code standards were broken (mainly: lower-cased class name, accessing a static member via an expression instead of the type), but it's valid java.
 
 So, during the parse run, all that the parser ends up doing is seeing this as:
 
