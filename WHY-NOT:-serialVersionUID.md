@@ -69,6 +69,6 @@ You're limited into either two-way binary compatibility (which means newer versi
 
 Don't use java's serialization mechanism.
 
-Write your own explicit binary format, for example using [protobuf](https://developers.google.com/protocol-buffers/) to make it easy to write the code to read/write it, or, use [Jackson](https://github.com/FasterXML/jackson) to serialize/deserialize your java objects into well known formats, and using a considerably better API to let you configure exactly how your instance ends up as bytes on disk/on the network.
+Write your own explicit binary format, for example using [protobuf](https://developers.google.com/protocol-buffers/) to make it easy to write the code to read/write it, or, use [Jackson](https://github.com/FasterXML/jackson) to serialize/deserialize your java objects into well known formats (for example, JSON), and using a considerably better API to let you configure exactly how your instance ends up as bytes on disk/on the network.
 
 Configure your IDEs, commit hooks, and linting tools to disable any warning about missing `serialVersionUID` fields.
