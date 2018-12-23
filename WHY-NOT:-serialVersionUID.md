@@ -65,7 +65,7 @@ You will never be able to write a tool in not-java that can read or write this d
 
 Trying to set up a system where you correct past mistakes by reading in serialized data and writing it back out in a more sane format is very difficult and requires class loader shenanigans, as you need to keep a version of your old class around.
 
-You're limited into either two-binary compatibility or no compatibility at all, and these aren't good choices.
+You're limited into either two-way binary compatibility (which means newer versions are also attempted to be loaded into older versions, not usually what you want) or no compatibility at all, and these aren't good choices.
 
 Don't use java's serialization mechanism.
 
