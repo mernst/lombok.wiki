@@ -47,6 +47,6 @@ I don't think it is possible that we actively break / change the behaviour of a 
 
 It IS possible that unit tests actually inspect this message, but I'm okay with forcing the authors of such thorough and specific tests into writing a slight update to their tests. Regrettable, but the JVM itself is in the business of changing exception detail messages and considering this 'backwards compatible' already, so clearly it is acceptable to follow suit.
 
-# Relevant discussions
+## Relevant discussions
 
 See [issue #2221](https://github.com/rzwitserloot/lombok/issues/2221) which inspired this proposal.
