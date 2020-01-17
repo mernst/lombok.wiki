@@ -46,3 +46,7 @@ It is a bit annoying that the behaviour of their code will slightly change depen
 I don't think it is possible that we actively break / change the behaviour of a program that already compiled and ran correctly before this change (any code that looks at the NPE's `getMessage()` would notice, but java itself changes these messages).
 
 It IS possible that unit tests actually inspect this message, but I'm okay with forcing the authors of such thorough and specific tests into writing a slight update to their tests. Regrettable, but the JVM itself is in the business of changing exception detail messages and considering this 'backwards compatible' already, so clearly it is acceptable to follow suit.
+
+# Relevant discussions
+
+See [issue #2221](https://github.com/rzwitserloot/lombok/issues/2221) which inspired this proposal.
