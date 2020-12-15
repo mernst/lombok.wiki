@@ -1,4 +1,4 @@
-## It isn't about null
+## null: Just the tip of the iceberg
 
 You may have read or heard about this quote by [Tony Hoare](https://en.wikipedia.org/wiki/Tony_Hoare):
 
