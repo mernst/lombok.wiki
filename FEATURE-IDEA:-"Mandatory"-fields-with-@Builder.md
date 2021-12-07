@@ -2,13 +2,14 @@ We get this feature request every other week:
 
 A way to have `@Builder` generate code such that things that are mandatory to set cause compile-time errors if you forget to set them.
 
-There are two major ideas on how to implement this.
+There are four major ideas on how to implement this.
+The last one is actually implemented; see the bottom of this page.
 
-### The `builder()` static method take each mandatory argument as parameter
+### 1. The `builder()` static method take each mandatory argument as parameter
 
 This is workable enough for a single parameter, but the _point_ of builder is nice, fluent API: It's the java way to have named parameters. This idea means we're right back to a mess o' parameters! We don't want to add this feature in this fashion.
 
-### Create a series of interfaces for each step
+### 2. Create a series of interfaces for each step
 
 This idea centers around a convoluted stack of interfaces, each interface representing a step, and then having the builder class implement them all, with each step returning the appropriate interface. A pseudocode example:
 
@@ -50,7 +51,7 @@ We veto this idea entirely.
 
 That's because there is a VASTLY superior solution to this problem! Knowing there's something better out there means we have lost all interest in trying to solve this the lombok way.
 
-### The right way to do it
+### 3. The right way to do it, via an IDE plugin
 
 Write an IDE plugin that understands the notion of builders, which method creates a builder, which method finishes a build, and the 'set' methods of the builder; have annotations to mark both 'mandatory' and 'multiple' and have this plugin understand these annotations. Then, the plugin does the following:
 
@@ -69,3 +70,10 @@ Lombok should not provide this plugin; it's just not what lombok is. That'd be a
 If such a project is ever made, we will cheerlead it. Lombok will add and support whatever annotations you need to make it work.
 
 But lombok will not create an explosion of WTF code to make a weak half-baked take on this plugin.
+
+### 4. An implementation via a compiler plugin
+
+The [Called Methods Checker](https://checkerframework.org/manual/#called-methods-checker) is compatible with Lombok and issues a compile-time error if a builder client might fail to set a mandatory field.  In other words, it implements the preceding idea, but in the compiler rather than in an IDE.
+The Called Methods Checker is distributed as part of the [Checker Framework](https://checkerframework.org/) and it has [built-in support for Lombok builders](https://checkerframework.org/manual/#called-methods-lombok).  It does not require you to change your coding style and it does not change the code that Lombok emits.
+
+The Called Methods checker does require some programmer-written annotations -- in experiments, about one per 1600 lines of non-comment, non-blank Java code.  The plugin is sound:  if it issues no errors, then your code never fails to supply all mandatory fields.  Like any static analysis tool, it can issue false positive warnings that you suppress with a `@SuppressWarnings` annotation.  It works best together with the io.freefair.lombok Gradle plugin.
