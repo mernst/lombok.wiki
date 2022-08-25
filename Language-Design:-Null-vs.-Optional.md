@@ -82,7 +82,7 @@ public @NonNUI String someOtherExpr() { ... }
 @NUI String b = a; // legal!
 ```
 
-That's a trick `Optional` just cannot perform. Nevertheless, it solves the the central problem that NUI causes, which is bugs where the programmer failed to take into account that some expression can resolve to NUI, presumably because the language design (the type system) is not helping the programmer out to highlight this possibility. In this hypothetical language design, if the programmer writes something like:
+That's a trick `Optional` just cannot perform. Nevertheless, it solves the central problem that NUI causes, which is bugs where the programmer failed to take into account that some expression can resolve to NUI, presumably because the language design (the type system) is not helping the programmer out to highlight this possibility. In this hypothetical language design, if the programmer writes something like:
 
 ```
 Map<String, String> foo = ...;
